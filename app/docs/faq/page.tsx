@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GuideFooter } from '@/components/GuideFooter';
-import { FREE_QUESTIONS_PER_MONTH } from '@/lib/constants';
+import { CHROME_STORE_URL, FREE_QUESTIONS_PER_MONTH } from '@/lib/constants';
 import styles from './faq.module.css';
 
 export const metadata: Metadata = {
@@ -130,14 +130,17 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Does it work in Edge or Brave?',
-    text: 'Geo Hound is built and tested for Chrome and distributed through the Chrome Web Store. Edge and Brave are built on Chromium and can install Chrome Web Store extensions, so it generally works, but those browsers are not tested and are not supported. Firefox is not supported.',
+    text: 'Yes. Geo Hound runs in Microsoft Edge and other Chromium browsers such as Brave. To install in Edge: open the Geo Hound listing on the Chrome Web Store, choose "Allow extensions from other stores" in the banner Edge shows at the top, then choose Add to Chrome and Edge will confirm adding it to Edge. Brave installs straight from the listing with no extra step. Geo Hound is built and tested in Chrome first, so if something misbehaves in another browser, report it. Firefox is not supported.',
     body: (
       <>
-        Geo Hound is built and tested for Chrome, and distributed through the Chrome Web
-        Store. Edge and Brave are built on Chromium and can install Chrome Web Store
-        extensions, so it generally works there, but they are not tested and not supported. If
-        something breaks in one of them, please <Link href="/support">tell us</Link> and we
-        will look, but Chrome is what we guarantee. Firefox is not supported.
+        Yes. Geo Hound runs in Microsoft Edge and other Chromium browsers such as Brave. To
+        install in Edge: open the{' '}
+        <a href={CHROME_STORE_URL ?? '/'}>Geo Hound listing on the Chrome Web Store</a>,
+        choose <strong>Allow extensions from other stores</strong> in the banner Edge shows
+        at the top, then choose <strong>Add to Chrome</strong> and Edge will confirm adding
+        it to Edge. Brave installs straight from the listing with no extra step. Geo Hound is built and tested in Chrome first, so if
+        something misbehaves in another browser, <Link href="/support">tell us</Link>.
+        Firefox is not supported.
       </>
     ),
   },

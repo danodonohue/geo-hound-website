@@ -34,7 +34,7 @@ export const metadata: Metadata = {
      template in the root layout. */
   title: { absolute: 'Geo Hound: find the GIS data behind any web map' },
   description:
-    'Free Chrome extension that detects the WMS, WFS, and ArcGIS services behind any web map as you browse, then maps and analyses them in your browser.',
+    'Free browser extension for Chrome and Edge that detects the WMS, WFS, and ArcGIS services behind any web map as you browse, then maps and analyses them in your browser.',
   alternates: { canonical: '/' },
 };
 
@@ -54,9 +54,9 @@ function StructuredData() {
     '@type': 'SoftwareApplication',
     name: 'Geo Hound',
     applicationCategory: 'BrowserApplication',
-    operatingSystem: 'Chrome',
+    operatingSystem: 'Chrome, Microsoft Edge',
     description:
-      'Chrome extension that detects GIS services and files on any web page, then maps, queries, and analyses them in the browser.',
+      'Browser extension for Chrome and Microsoft Edge that detects GIS services and files on any web page, then maps, queries, and analyses them in the browser.',
     url: SITE_URL,
     offers: [
       {
@@ -91,7 +91,7 @@ export default function LandingPage() {
       <section className={`${styles.hero} gh-graticule`}>
         <div className={`gh-wrap ${styles.heroGrid}`}>
           <div>
-            <span className="gh-label gh-eyebrow">Chrome extension</span>
+            <span className="gh-label gh-eyebrow">Browser extension</span>
             <h1 className={styles.heroTitle}>
               The GIS data behind any web map. Found, saved, ready to analyse.
             </h1>
@@ -108,8 +108,8 @@ export default function LandingPage() {
               </Link>
             </div>
             <p className={styles.heroNote}>
-              Free to install. The detector and workbench are free. The assistant gives you up to{' '}
-              {FREE_QUESTIONS_PER_MONTH} free questions a month.
+              Free to install in Chrome or Edge. The detector and workbench are free. The
+              assistant gives you up to {FREE_QUESTIONS_PER_MONTH} free questions a month.
             </p>
           </div>
 

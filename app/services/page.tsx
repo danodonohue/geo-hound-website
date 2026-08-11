@@ -123,7 +123,7 @@ export default function ServicesPage() {
               <span className="gh-label gh-eyebrow">Why us</span>
               <h2>We have already built the hard version.</h2>
               <p className={styles.whyBody}>
-                Geo Hound is not a demo. It is a published Chrome extension that detects
+                Geo Hound is not a demo. It is a published browser extension that detects
                 dozens of service types across the web, runs real analysis in a browser, and
                 drives it all from natural language. The awkward parts, the ones that eat a
                 project, are already solved and in production.

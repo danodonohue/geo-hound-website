@@ -82,7 +82,7 @@ export default function SupportPage() {
           <h2 className={styles.restoreTitle}>Moving your credits to a new machine</h2>
           <p className={styles.restoreBody}>
             Credits live against an identifier your browser generated, so a new computer, a
-            new Chrome profile, or a fresh install starts with an empty balance. Your purchase
+            new browser profile, or a fresh install starts with an empty balance. Your purchase
             email moves them across. You do not need us for this.
           </p>
           <ol className={styles.steps}>

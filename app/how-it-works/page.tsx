@@ -19,7 +19,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Install it and browse normally',
-    body: 'There is nothing to configure. Open any site with a web map and the toolbar badge starts counting what it finds. You do not open developer tools and you do not go looking.',
+    body: 'Install from the Chrome Web Store; in Edge, the same listing installs once you allow extensions from other stores. There is nothing to configure. Open any site with a web map and the toolbar badge starts counting what it finds. You do not open developer tools and you do not go looking.',
   },
   {
     n: '02',
@@ -29,7 +29,7 @@ const STEPS = [
   {
     n: '03',
     title: 'Take it to QGIS, or keep it in the browser',
-    body: 'One click copies the URL pre-formatted for QGIS or ArcGIS Pro. Or open the workbench and add it as a live layer without leaving Chrome.',
+    body: 'One click copies the URL pre-formatted for QGIS or ArcGIS Pro. Or open the workbench and add it as a live layer without leaving the browser.',
   },
   {
     n: '04',

@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     template: '%s | Geo Hound',
   },
   description:
-    'Chrome extension that detects the map services on any page as you browse, then maps, queries, and analyses them in your browser. No DevTools, no desktop GIS.',
+    'Browser extension for Chrome and Edge that detects the map services on any page as you browse, then maps, queries, and analyses them in your browser. No DevTools, no desktop GIS.',
   applicationName: 'Geo Hound',
   openGraph: {
     type: 'website',

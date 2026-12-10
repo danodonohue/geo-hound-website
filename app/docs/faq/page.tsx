@@ -58,27 +58,27 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Does it work on private or logged-in maps?',
-    text: 'It detects whatever your browser loads, so a map behind a login is detected like any other. Geo Hound does not bypass authentication and adds no credentials of its own. A service that needed your session to load will still need it later, and services that require authentication are never submitted to the shared directory. Whether you may use the data is between you and whoever published it.',
+    text: 'It detects whatever your browser loads, so a map behind a login is detected like any other. Geo Hound does not bypass authentication and adds no credentials of its own. A service that needed your session to load will still need it later, and the address of a service that requires authentication is never sent to Geo Hound. Whether you may use the data is between you and whoever published it.',
     body: (
       <>
         It detects whatever your browser loads, so a map behind a login is detected like any
         other. Geo Hound does not bypass authentication and adds no credentials of its own. A
-        service that needed your session to load will still need it later, and services that
-        require authentication are never submitted to the shared directory. Whether you may
+        service that needed your session to load will still need it later, and the address of
+        a service that requires authentication is never sent to Geo Hound. Whether you may
         use the data is between you and whoever published it: check their terms.
       </>
     ),
   },
   {
     q: 'Where is my data stored?',
-    text: 'On your machine. Detected services, folders, notes, imported files, and your workbench session all live in your browser local storage and are never uploaded. Nothing syncs to your Google account. The exceptions are the public metadata of services submitted to the shared directory, which carries no identifier of yours, and anything you send the assistant.',
+    text: 'On your machine. Detected services, folders, notes, imported files, and your workbench session all live in your browser local storage and are never uploaded. Nothing syncs to your Google account. The one exception: when Geo Hound finds a new public service, it sends us the service address and type, with nothing about you.',
     body: (
       <>
         On your machine. Detected services, folders, notes, imported files, and your workbench
         session all live in your browser&rsquo;s local storage and are never uploaded. Nothing
-        syncs to your Google account. The exceptions are the public metadata of services
-        submitted to the shared directory, which carries no identifier of yours, and anything
-        you send the <Link href="/docs/assistant">assistant</Link>.
+        syncs to your Google account. The one exception: when Geo Hound finds a new public
+        service, it sends us that service&rsquo;s address and type, with nothing about you.
+        Details in the <Link href="/privacy">privacy policy</Link>.
       </>
     ),
   },

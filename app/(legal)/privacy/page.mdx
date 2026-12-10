@@ -3,51 +3,46 @@ import { LegalHeader } from '@/components/LegalHeader'
 export const metadata = {
   title: 'Privacy policy',
   description:
-    'What Geo Hound inspects while you browse, what stays on your machine, what is sent to our server, and every third party involved.',
+    'What Geo Hound inspects while you browse, what stays on your machine, and the little it sends anywhere.',
   alternates: { canonical: '/privacy' },
 }
 
 <LegalHeader kind="privacy" />
 
-Geo Hound is a Chrome extension that detects GIS services on the pages you visit and
+Geo Hound is a browser extension that detects GIS services on the pages you visit and
 lets you map and analyse them. This policy describes exactly what it inspects, what it
-keeps, what it sends anywhere, and who else is involved.
+keeps, and what it sends anywhere.
 
 It is written against what the code actually does. Where something is a limitation
 rather than a promise, it says so.
 
 ## The short version
 
-- Almost everything stays on your computer. Detected services, your folders, your
-  workbench session, and your imported files never leave your machine.
-- There is **no account and no login**. You are identified only by a random identifier
-  your browser generates locally.
+- Almost everything stays on your computer. Detected services, your folders and notes,
+  your workbench session, and your imported files never leave your machine.
+- There is **no account and no login**.
 - There is **no analytics, telemetry, or tracking of any kind** in the extension.
 - Your browsing history is **not** uploaded. The extension looks at request URLs as
   they happen, keeps the ones that are GIS services, and discards the rest.
-- The AI assistant is the one feature that sends your data off your machine, it asks
-  for your consent before it does, and it sends schemas and small samples rather than
-  your datasets.
+- When it finds a new public GIS service, it sends Geo Hound the service's address and
+  type. Nothing about you goes with it.
 
 ## What the extension inspects while you browse
 
 Geo Hound spots GIS services two ways: by watching your browser's network requests, and
 by reading the page itself. Both happen on every site, and both are described here.
 
-**Network requests.** Geo Hound uses Chrome's `webRequest` API to watch requests your
-browser has already completed. It sees the **request URL only**. It does not read request
-or response bodies, and it does not read headers. Technically it listens on `onCompleted`
-without requesting any additional information, which is the narrowest form of the API;
-bodies are not available to that listener at all. For each request it also reads the URL
-of the tab that made it, so it can record where a service was found.
+**Network requests.** Geo Hound uses the browser's `webRequest` API to watch requests
+your browser has already completed. It sees the **request URL only**. It does not read
+request or response bodies, and it does not read headers. For each request it also reads
+the URL of the tab that made it, so it can record where a service was found.
 
 **Page content.** A content script also reads the page you are on, to catch services the
 network watcher would miss. Specifically it reads the link addresses (`href` values) and
 the visible text of the page, to find links to geospatial files, and it inspects any live
 Leaflet or MapLibre map on the page to see which layers it has loaded. It does not read
 form inputs, passwords, or personal content, and none of the page text is stored or sent
-anywhere: it is scanned in memory for service and file references and then discarded. What
-is kept is the same as for network requests, the identified services and file links.
+anywhere: it is scanned in memory for service and file references and then discarded.
 
 **The overwhelming majority of what it sees is thrown away immediately.** URLs are
 discarded, unexamined and unstored, if they are not successful requests, if they belong
@@ -76,17 +71,15 @@ sites are then skipped before anything is recorded.
 ## What is stored on your machine
 
 All of this lives in your browser's local extension storage and never syncs anywhere.
-The extension does not use Chrome's sync storage, so nothing is copied to your Google
-account.
+The extension does not use the browser's sync storage, so nothing is copied to your
+Google or Microsoft account.
 
 - The GIS services detected, with their metadata and the page URL where each was found.
 - Your folders, custom names, and notes.
 - Your disabled-URL settings.
-- A random identifier (a UUID) generated on your machine. It is not derived from you or
-  your device, and it identifies a browser profile, not a person.
+- A random identifier generated on your machine. It never leaves your machine.
 - The workbench session: your layers and their loaded features, styling, annotations,
   basemap, and map position.
-- Whether you have consented to using the AI assistant.
 - A cache of the MapScaping podcast feed.
 
 Newly detected services are held in session storage and disappear when you restart your
@@ -107,101 +100,57 @@ capabilities document, an Esri service description, an OGC API landing page. Whe
 add a layer in the workbench, it fetches the features and tiles for your map view.
 
 These requests go directly to the service, the same way your browser would. Geo Hound
-adds no credentials.
+adds no credentials. An ArcGIS token seen on a page's own request is held in memory for
+that service only, used for its metadata requests, and never stored or sent to Geo Hound.
 
-### To our server, for the shared service directory
+### To Geo Hound
 
-Geo Hound maintains a public directory of GIS services so that services other people
-have found can be recognised and described.
+When Geo Hound finds a new public GIS service, it sends us three things:
 
-When a service passes validation, its **public metadata** is submitted: the URL, the
-service type, titles, abstracts, keywords, layer names, bounding box, formats, CRS, and
-whether it supports CORS. **No identifier of yours and no page URL are included in that
-submission.** Services whose URL contains an API key or token, services on non-production
-hosts, dead endpoints, and services behind authentication are excluded and never
-submitted.
+- the service's address,
+- its type (for example "ArcGIS FeatureServer" or "OGC WMS"),
+- the name of the map library the page uses (for example "Leaflet").
 
-**One thing worth stating plainly:** when you open the popup, the extension asks our
-server whether it knows about services on the site you currently have open. That request
-contains the **hostname** of that site. It is a single hostname, not a URL, not a path,
-and it is not stored against you, but it is information about where you are browsing
-leaving your machine, and you should know about it.
+That is all. **No identifier of yours, no page address, and nothing about you is
+included.** The one exception to "no page address" is a page that is itself a GIS
+service, such as an ArcGIS REST page you open in a tab: its address is the service's
+address.
 
-### To our server, for the AI assistant
+Never sent: services whose address carries an API key, token or password, services on
+localhost or private networks, services on sites you have disabled, and map tile
+templates.
 
-Only if you use the assistant, and only after you have consented in the workbench.
+Like any web request, this one reaches us with your IP address. We do not keep the
+address itself: we keep a keyed, truncated hash of it for about a day, to stop any one
+source flooding us with submissions. That hash cannot be turned back into an address, but
+it is the same each time for the same address, so it is pseudonymous rather than
+anonymous.
 
-Each question sends: your random identifier, your conversation so far, and a summary of
-your workbench. The summary contains layer names, geometry types, feature counts, field
-names and their types, and selection counts.
+### For the podcast banner
 
-As the assistant works, the results of its tool steps are sent back into the
-conversation. Those results are capped and trimmed, and they **do include sampled
-attribute values** from your layers, up to strict limits: at most 20 rows, values
-truncated at 200 characters, and about 8 KB of data per result. Raw geometry and whole
-datasets are never sent.
-
-Our server forwards this to **OpenRouter**, an AI gateway that routes the request on to
-a third-party model provider. Your identifier is **not** forwarded to OpenRouter.
-
-**Your conversations are not stored on our servers.** We record only the number of
-messages and tokens you have used in the current month, for billing and quota. The
-message content is not written to any database. Zero data retention is enabled on our
-OpenRouter account.
-
-### To Stripe, when you buy credits
-
-Buying a credit pack opens a Stripe-hosted payment page in a new tab, carrying only your
-random identifier so we know which balance to credit.
-
-**Geo Hound never sees your card details.** They are entered on Stripe's own page. There
-is no card handling code anywhere in the extension.
-
-Stripe tells our server the payment succeeded, and passes on your email address, the
-amount, and the pack you bought.
+The popup fetches the public MapScaping podcast feed (from feed.podbean.com) at most
+every six hours, and plays an episode from its audio host only when you click Play.
+These are plain requests that carry nothing from your catalog.
 
 ## Third parties
 
-| Who | What they get | Why |
-| --- | --- | --- |
-| **Supabase** | The service directory; your random identifier; usage counts; your email and credit balance if you buy | Our database and server functions |
-| **OpenRouter** | Assistant conversations, layer schemas, sampled values. Not your identifier | Routes the request to the model provider |
-| **Stripe** | Your card details, email, and random identifier | Processes payments |
-| **Resend** | Your email address | Sends purchase confirmations and restore codes |
-
 Basemap and GIS service requests go to their own hosts (OpenStreetMap, Esri, and
-whatever service you are using), which will see your IP address like any website does.
-
-## If you buy credits
-
-Your **email address is stored in plain text** alongside your credit balance and your
-purchase records, so we can restore your balance when you change machines.
-
-Restore codes are hashed and expire after ten minutes. Your IP address is never stored
-raw: it is hashed into a short bucket value used to stop one person minting unlimited
-free questions.
-
-**There is no self-service way to delete your purchase data today, and no automatic
-expiry on it.** If you want it removed, email us and we will do it by hand. We would
-rather say that than imply a delete button exists.
+whatever service you are using), and the podcast requests go to the podcast's hosts. Like
+any website, they see your IP address. Geo Hound's own server runs on a cloud hosting
+provider, which processes the requests described above on our behalf.
 
 ## Retention
 
 - On your machine: until you delete it or uninstall.
-- The service directory: indefinitely. It contains no personal data.
-- Usage counts, email, and credit balance: until you ask us to remove them.
-- Conversations: not retained.
+- Service addresses and types sent to us: indefinitely. They describe public services,
+  not you.
+- The hashed IP value: about a day.
 
 ## Security
 
-Everything between the extension, our server, Stripe, Resend, and OpenRouter travels
-over HTTPS. Services you browse are fetched over whatever scheme the site uses, so an
-`http://` GIS endpoint is fetched over `http://`.
-
-Our data is held in Supabase's managed Postgres, which encrypts data at rest at the
-platform level. Access is locked down so that the key shipped inside the extension can
-only read the public service directory and nothing else. Secrets for OpenRouter, Stripe,
-and Resend exist only on the server.
+Everything between the extension and Geo Hound travels over HTTPS. Services you browse
+are fetched over whatever scheme the site uses, so an `http://` GIS endpoint is fetched
+over `http://`.
 
 ## No remote code
 
@@ -216,9 +165,9 @@ the change takes effect, not quietly in this document.
 
 ## Limited use
 
-Geo Hound's use of information received from Chrome APIs adheres to the Chrome Web Store
-User Data Policy, including the Limited Use requirements.
+Geo Hound's use of information received from browser APIs adheres to the Chrome Web
+Store User Data Policy, including the Limited Use requirements.
 
 ## Contact
 
-Questions, or a request to delete your data: see the [support page](/support).
+Questions: see the [support page](/support).

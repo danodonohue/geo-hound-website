@@ -61,15 +61,14 @@ export default function AboutPage() {
           <p>
             So instead of only helping GIS people take data back to their software, why not
             bring the GIS to where people already are? We built a workbench into the browser:
-            real layers, a real attribute table, real analysis. Then we put an assistant on
-            top of it, so you can ask a map a question in plain English and get an answer and
-            a map back.
+            real layers, a real attribute table, real analysis, so a small question can be
+            answered without installing anything.
           </p>
 
           <p>
-            That is the arc: it started as &ldquo;help GIS people grab data&rdquo; and turned
-            into &ldquo;give everyone their own GIS analyst in the browser&rdquo;. Both halves
-            are still there, and both are free.
+            That is the arc: it started as &ldquo;help GIS people grab data&rdquo; and grew
+            into &ldquo;do the analysis right there in the browser&rdquo;. Both halves are
+            free.
           </p>
 
           <h2>MapScaping</h2>
@@ -92,13 +91,6 @@ export default function AboutPage() {
           <p>
             The detector and the workbench are free, and there is no account. They do not cost
             us anything per user, so they do not cost you anything.
-          </p>
-
-          <p>
-            The assistant does cost money per question, because it calls a model, so that is
-            the part you can pay for: up to ten free questions a month, and after that credits
-            you buy once that never expire. No subscription. That is the whole business model,
-            and it is on the <Link href="/pricing">pricing page</Link> with no small print.
           </p>
 
           <p>

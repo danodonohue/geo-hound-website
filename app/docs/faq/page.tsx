@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GuideFooter } from '@/components/GuideFooter';
-import { CHROME_STORE_URL, FREE_QUESTIONS_PER_MONTH } from '@/lib/constants';
+import { CHROME_STORE_URL } from '@/lib/constants';
 import styles from './faq.module.css';
 
 export const metadata: Metadata = {
   title: 'Frequently asked questions',
   description:
-    'Does Geo Hound slow browsing? Why read all websites? Where is my data stored? Do credits expire? Does it work in Edge or Brave? Answered honestly.',
+    'Does Geo Hound slow browsing? Why read all websites? Where is my data stored? Is there an account? Does it work in Edge or Brave? Answered honestly.',
   alternates: { canonical: '/docs/faq' },
 };
 
@@ -94,36 +94,12 @@ const FAQ: FaqItem[] = [
     ),
   },
   {
-    q: 'Do credits expire?',
-    text: 'No. Credit packs are a one-time purchase and the balance stays until you spend it. There is no subscription and nothing renews.',
-    body: (
-      <>
-        No. Credit packs are a one-time purchase and the balance stays until you spend it.
-        There is no subscription and nothing renews. See <Link href="/pricing">pricing</Link>.
-      </>
-    ),
-  },
-  {
-    q: 'Can I get a refund?',
-    text: 'Yes, full refunds. Refunding a pack removes the credits it granted from your balance. If you have already spent some, your balance goes to zero rather than negative, and you are not billed for the difference. The terms cover this in full.',
-    body: (
-      <>
-        Yes, full refunds. Refunding a pack removes the credits it granted from your balance.
-        If you have already spent some, your balance goes to zero rather than negative, and
-        you are not billed for the difference. The <Link href="/terms">terms of sale</Link>{' '}
-        cover this in full.
-      </>
-    ),
-  },
-  {
     q: 'Is my analysis private?',
-    text: 'The detector and the workbench are entirely local: nothing you map, filter, select, or analyse leaves your browser. The assistant is the exception, and only with your consent. It sends layer schemas, counts, and small capped samples, never geometry or whole datasets, and conversations are not stored on our servers.',
+    text: 'Yes. The detector and the workbench are entirely local: nothing you map, filter, select, or analyse leaves your browser.',
     body: (
       <>
-        The detector and the workbench are entirely local: nothing you map, filter, select, or
-        analyse leaves your browser. The assistant is the exception, and only after you
-        consent. It sends layer schemas, counts, and small capped samples, never geometry or
-        whole datasets, and conversations are not stored on our servers. Details in the{' '}
+        Yes. The detector and the workbench are entirely local: nothing you map, filter,
+        select, or analyse leaves your browser. Details in the{' '}
         <Link href="/privacy">privacy policy</Link>.
       </>
     ),
@@ -173,13 +149,10 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Is there an account?',
-    text: 'No. There is no login, no password, and no sign-up. You are identified only by a random identifier your browser generates. That is also why buying credits records your email: it is the only way to move a balance to a new machine.',
+    text: 'No. There is no login, no password, and no sign-up, and nothing to buy.',
     body: (
       <>
-        No. There is no login, no password, and no sign-up. You are identified only by a
-        random identifier your browser generates locally. That is also why buying credits
-        records your email: it is the only way to move a balance to a new machine, via{' '}
-        <Link href="/docs/assistant">restore</Link>.
+        No. There is no login, no password, and no sign-up, and nothing to buy.
       </>
     ),
   },
@@ -211,8 +184,7 @@ export default function FaqPage() {
       <h1>Frequently asked questions</h1>
       <p>
         Short answers. Everything here is what the extension actually does, not what would
-        sound best. The {FREE_QUESTIONS_PER_MONTH}-free-questions figure and the credit
-        rules are covered on <Link href="/pricing">pricing</Link>.
+        sound best.
       </p>
 
       <div className={styles.list}>

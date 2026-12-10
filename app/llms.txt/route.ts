@@ -1,20 +1,13 @@
 import {
-  ASSISTANT_TOOL_COUNT,
-  AI_GATEWAY,
   CHROME_EXTENSION_ID,
   CHROME_STORE_URL,
   CONTACT_EMAIL,
-  CREDIT_PACKS,
-  CREDITS_PER_QUESTION,
   EXTENSION_VERSION,
-  FREE_QUESTIONS_PER_MONTH,
   MAPSCALING_URL,
   PODCAST_URL,
   SELLER_NAME,
   SITE_URL,
   SUPPORT_RESPONSE_DAYS,
-  TEAM_PACKS,
-  formatPrice,
 } from '@/lib/constants';
 import { GUIDES } from '@/lib/guides';
 
@@ -38,17 +31,12 @@ function line(title: string, path: string, note: string): string {
 }
 
 export function GET(): Response {
-  const starter = CREDIT_PACKS[0];
-  const teamStarter = TEAM_PACKS[0];
-
   const facts = [
     `- Free browser extension, currently version ${EXTENSION_VERSION}, published on the Chrome Web Store: ${CHROME_STORE_URL} (extension ID ${CHROME_EXTENSION_ID}).`,
     `- Runs in Google Chrome and Microsoft Edge; other Chromium browsers such as Brave also work. In Edge, open the Chrome Web Store listing, choose "Allow extensions from other stores" when the banner appears, then choose Add to Chrome; Edge confirms adding it to Edge. Firefox is not supported.`,
-    `- The detector and workbench are free with no account. It detects OGC services (WMS, WFS, WMTS, WCS, and the OGC API family), Esri ArcGIS REST services (FeatureServer, MapServer, ImageServer, and others), XYZ and vector tiles, and geospatial files (GeoJSON, KML, shapefile, GeoTIFF, GeoPackage).`,
+    `- Geo Hound is free with no account and nothing to buy. It detects OGC services (WMS, WFS, WMTS, WCS, and the OGC API family), Esri ArcGIS REST services (FeatureServer, MapServer, ImageServer, and others), XYZ and vector tiles, and geospatial files (GeoJSON, KML, shapefile, GeoTIFF, GeoPackage).`,
     `- Detected service URLs can be copied straight into QGIS or ArcGIS Pro, or opened in the built-in workbench for mapping, filtering, buffers, and spatial joins in the browser.`,
-    `- The AI assistant answers plain-English questions about detected data using ${ASSISTANT_TOOL_COUNT} GIS tools. Questions relay through ${AI_GATEWAY}, which routes to third-party model providers.`,
-    `- Assistant pricing: up to ${FREE_QUESTIONS_PER_MONTH} free questions per month, then one-time credit packs from ${formatPrice(starter.price)} for ${starter.questions} questions (${CREDITS_PER_QUESTION} credit per question, credits never expire). Team packs with a shared pool start at ${formatPrice(teamStarter.price)}.`,
-    `- Sold by ${SELLER_NAME}, the company behind the MapScaping podcast (${MAPSCALING_URL}). Support: ${CONTACT_EMAIL}, response within ${SUPPORT_RESPONSE_DAYS} business days.`,
+    `- Published by ${SELLER_NAME}, the company behind the MapScaping podcast (${MAPSCALING_URL}). Support: ${CONTACT_EMAIL}, response within ${SUPPORT_RESPONSE_DAYS} business days.`,
   ];
 
   const docs = [
@@ -68,14 +56,9 @@ export function GET(): Response {
       'Add layers, import files, filter the attribute table, run buffers and spatial joins, symbolize, and export.',
     ),
     line(
-      'Using the assistant',
-      '/docs/assistant',
-      'A prompt cookbook, what data leaves the browser, how credits are spent, and restoring a balance on a new machine.',
-    ),
-    line(
       'Frequently asked questions',
       '/docs/faq',
-      'Short answers on detection coverage, privacy, credits, and troubleshooting.',
+      'Short answers on detection coverage, privacy, and troubleshooting.',
     ),
   ];
 
@@ -83,19 +66,9 @@ export function GET(): Response {
 
   const product = [
     line(
-      'Pricing',
-      '/pricing',
-      `Free to install; assistant credit packs from ${formatPrice(starter.price)}. Current prices for personal and team packs.`,
-    ),
-    line(
-      'How payment works',
-      '/billing',
-      'Buying credits through Stripe, restoring a balance on a new machine, and how team pools work.',
-    ),
-    line(
       'Custom work',
       '/services',
-      'Talk-to-your-map for your own portal, custom GIS tools, and data pipelines, built by the team behind the extension.',
+      'Custom GIS tools, web maps, and data pipelines, built by the team behind the extension.',
     ),
     line('Support', '/support', `Contact form and email. ${CONTACT_EMAIL}.`),
   ];
@@ -103,7 +76,7 @@ export function GET(): Response {
   const optional = [
     line('About', '/about', `Who makes Geo Hound and why. ${SELLER_NAME}, of the MapScaping podcast.`),
     line('Privacy policy', '/privacy', 'What the extension and site collect, and what they do not.'),
-    line('Terms of service', '/terms', 'Purchase terms for assistant credits.'),
+    line('Terms of service', '/terms', 'The terms for using the free extension.'),
     `- [MapScaping podcast](${PODCAST_URL}): the geospatial podcast run by the same company.`,
   ];
 

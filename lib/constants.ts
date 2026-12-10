@@ -59,78 +59,8 @@ export const PODCAST_URL = 'https://mapscaping.com/podcast';
    Verified against the extension source on 2026-07-17, not copied from memory.
    -------------------------------------------------------------------------- */
 
-/** Count of tool definitions in the extension's lib/chat-tool-defs.js. */
-export const ASSISTANT_TOOL_COUNT = 26;
-
 /** Extension version from manifest.json. */
 export const EXTENSION_VERSION = '1.9';
-
-/**
- * chat-proxy CHAT_FREE_QUOTA default: free questions per user per calendar
- * month, reset at 00:00 UTC on the 1st.
- *
- * Always describe this as "up to N", never a flat promise. A second gate,
- * CHAT_FREE_QUOTA_PER_IP (default 30), pools free questions across every
- * device sharing a source IP, and BOTH pools must have room or the question
- * falls through to paid credits. Several people behind one office NAT can
- * therefore get fewer than N each. The number below is a ceiling.
- */
-export const FREE_QUESTIONS_PER_MONTH = 10;
-
-/** chat-proxy CHAT_CREDITS_PER_QUESTION default. */
-export const CREDITS_PER_QUESTION = 1;
-
-/**
- * The AI gateway that receives assistant traffic. The proxy relays to
- * OpenRouter, which routes on to third-party model providers. Named at this
- * level of granularity on purpose: the specific model is env-configurable
- * (CHAT_MODEL) and can change without a site deploy, so the policy describes
- * the gateway and the fact that it routes onward.
- */
-export const AI_GATEWAY = 'OpenRouter';
-export const AI_GATEWAY_URL = 'https://openrouter.ai';
-
-/* --------------------------------------------------------------------------
-   Pricing
-   Prices are expected to rise. They are data, never baked into imagery.
-   -------------------------------------------------------------------------- */
-
-export type CreditPack = {
-  id: string;
-  /** Price in whole US dollars. */
-  price: number;
-  /** Questions granted by the pack. */
-  questions: number;
-  /** Exactly one pack may be featured. Enforced by a test. */
-  featured?: boolean;
-};
-
-export const CREDIT_PACKS: readonly CreditPack[] = [
-  { id: 'starter', price: 10, questions: 250 },
-  { id: 'standard', price: 20, questions: 550, featured: true },
-  { id: 'bulk', price: 40, questions: 1200 },
-] as const;
-
-/**
- * Team top-up packs. A team buys these once and every member draws from the
- * shared pool. Mirrors ORG_PACKS in the extension's lib/chat-billing.js: the
- * credits shown are display only; the mapping that actually pays out lives
- * server-side, keyed by each Stripe Payment Link. As with personal packs, 1
- * credit is 1 question and prices are expected to rise, so they live here and
- * are never baked into copy or imagery.
- */
-export const TEAM_PACKS: readonly CreditPack[] = [
-  { id: 'team-100', price: 100, questions: 2600 },
-  { id: 'team-300', price: 300, questions: 9000, featured: true },
-] as const;
-
-export const CURRENCY = 'USD';
-export const CURRENCY_SYMBOL = '$';
-
-/** Formats a pack price. Kept here so no component invents its own format. */
-export function formatPrice(dollars: number): string {
-  return `${CURRENCY_SYMBOL}${dollars}`;
-}
 
 /* --------------------------------------------------------------------------
    Legal page dates

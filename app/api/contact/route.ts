@@ -4,9 +4,8 @@ import { CONTACT_EMAIL } from '@/lib/constants';
 /**
  * The contact form endpoint. The only server-side code on the site.
  *
- * Sends via Resend, which is already a disclosed processor for purchase and
- * restore emails, so the form adds no new third party to the privacy policy.
- * That was the deciding factor over a form-handling SaaS.
+ * Sends via Resend. The privacy policy's "This website" section names the
+ * form and the email provider it goes through; keep the two in step.
  *
  * RESEND_API_KEY and CONTACT_FROM must be set in the Vercel project. Without
  * the key the route returns 503 rather than pretending to have sent: a contact

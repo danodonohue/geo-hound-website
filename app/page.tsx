@@ -5,28 +5,14 @@ import { InstallCta } from '@/components/InstallCta';
 import {
   ArrowRightIcon,
   BuildingsIcon,
-  ChatIcon,
   CheckIcon,
   CompassIcon,
   CrosshairIcon,
-  NewspaperIcon,
   PlantIcon,
   StackIcon,
 } from '@/components/icons';
-import {
-  ASSISTANT_PROMPTS,
-  SERVICE_GROUPS,
-  SERVICE_TYPE_COUNT,
-  USE_CASES,
-} from '@/lib/content';
-import {
-  ASSISTANT_TOOL_COUNT,
-  CREDIT_PACKS,
-  FREE_QUESTIONS_PER_MONTH,
-  MAPSCALING_URL,
-  SITE_URL,
-  formatPrice,
-} from '@/lib/constants';
+import { SERVICE_GROUPS, SERVICE_TYPE_COUNT, USE_CASES } from '@/lib/content';
+import { MAPSCALING_URL, SITE_URL } from '@/lib/constants';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -40,14 +26,12 @@ export const metadata: Metadata = {
 
 const CASE_ICONS = {
   compass: CompassIcon,
-  newspaper: NewspaperIcon,
   buildings: BuildingsIcon,
   plant: PlantIcon,
 } as const;
 
 /* Structured data. SoftwareApplication on the landing page per the brief.
-   Prices come from the same constants the pricing cards read, so the markup
-   cannot drift from the page. */
+   Geo Hound is free: one zero-price offer, nothing else is sold. */
 function StructuredData() {
   const json = {
     '@context': 'https://schema.org',
@@ -63,14 +47,8 @@ function StructuredData() {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
-        description: 'Free to install. Detector and Workbench included.',
+        description: 'Free. Detector and Workbench included, no account needed.',
       },
-      ...CREDIT_PACKS.map((pack) => ({
-        '@type': 'Offer',
-        price: String(pack.price),
-        priceCurrency: 'USD',
-        description: `${pack.questions} assistant questions. One-time purchase, never expires.`,
-      })),
     ],
   };
 
@@ -108,8 +86,7 @@ export default function LandingPage() {
               </Link>
             </div>
             <p className={styles.heroNote}>
-              Free to install in Chrome or Edge. The detector and workbench are free. The
-              assistant gives you up to {FREE_QUESTIONS_PER_MONTH} free questions a month.
+              Free in Chrome or Edge. No account, no sign-up, nothing to buy.
             </p>
           </div>
 
@@ -118,7 +95,7 @@ export default function LandingPage() {
             caption="WORKBENCH / SAVED SERVICE AS A LIVE LAYER"
             priority
             src="/shots/workbench-hero.jpg"
-            alt="The Geo Hound workbench with several styled council layers drawn over satellite imagery of Auckland, the assistant panel open on the left and a legend on the right."
+            alt="The Geo Hound workbench with four council layers, flood prone areas, park extents, stormwater watercourses and notable trees, drawn over satellite imagery, the layer list on the left and a legend on the right."
           />
         </div>
       </section>
@@ -156,7 +133,7 @@ export default function LandingPage() {
                 fig="02b"
                 caption="GEO HOUND / POPUP WITH DETECTED SERVICES"
                 src="/shots/popup-detected-services.jpg"
-                alt="The Geo Hound popup over a street map, listing the GIS services detected on the page in a folder with a count of twenty-one services and a search box."
+                alt="The Geo Hound popup over a public flood hazard web map, listing the six GIS services it detected on the page in a folder, with a search box and buttons to copy the URL or open the service in QGIS or ArcGIS."
               />
             </div>
           </div>
@@ -167,13 +144,13 @@ export default function LandingPage() {
       <section className="gh-section">
         <div className="gh-wrap">
           <span className="gh-label gh-eyebrow">How it fits together</span>
-          <h2 className="gh-measure">Three layers, in the order you meet them.</h2>
+          <h2 className="gh-measure">Two parts, in the order you meet them.</h2>
 
           <div className={styles.layerRow}>
             <div className={styles.layerCopy}>
               <span className={styles.layerNum}>
                 <CrosshairIcon size={22} className={styles.layerIcon} />
-                <span className="gh-label">Layer 1 / Detector</span>
+                <span className="gh-label">Part 1 / Detector</span>
                 <span className={styles.priceTag}>free</span>
               </span>
               <h3 className={styles.layerTitle}>It watches the network so you do not have to.</h3>
@@ -217,7 +194,7 @@ export default function LandingPage() {
             <div className={styles.layerCopy}>
               <span className={styles.layerNum}>
                 <StackIcon size={22} className={styles.layerIcon} />
-                <span className="gh-label">Layer 2 / Workbench</span>
+                <span className="gh-label">Part 2 / Workbench</span>
                 <span className={styles.priceTag}>free</span>
               </span>
               <h3 className={styles.layerTitle}>A GIS workspace, in a browser tab.</h3>
@@ -253,125 +230,18 @@ export default function LandingPage() {
               fig="04"
               caption="WORKBENCH / A BUFFER RESULT OVER IMAGERY"
               src="/shots/workbench-buffer.jpg"
-              alt="The Geo Hound workbench with the analysis tools open on the left and a buffer result drawn as red rings around features over satellite imagery, labelled in the legend as a thirty-metre buffer."
+              alt="The Geo Hound workbench with the analysis tools open on the left and 400-metre buffers drawn around selected school locations over satellite imagery, both layers named in the legend."
             />
           </div>
 
-          <div className={styles.layerRow}>
-            <div className={styles.layerCopy}>
-              <span className={styles.layerNum}>
-                <ChatIcon size={22} className={styles.layerIcon} />
-                <span className="gh-label">Layer 3 / Assistant</span>
-                <span className={styles.priceTag}>up to {FREE_QUESTIONS_PER_MONTH} free a month</span>
-              </span>
-              <h3 className={styles.layerTitle}>
-                GIS analysis for people who do not know GIS software.
-              </h3>
-              <p className={styles.layerBody}>
-                An assistant that sits inside the workbench and drives it for you, using{' '}
-                {ASSISTANT_TOOL_COUNT} tools. You do not need to know what a spatial join is.
-                You just ask the question.
-              </p>
-              <ul className={styles.featureList}>
-                <li>
-                  <CheckIcon size={16} />
-                  <span>Ask in plain English. It queries, buffers, joins, styles, exports.</span>
-                </li>
-                <li>
-                  <CheckIcon size={16} />
-                  <span>
-                    Only layer schemas, counts, and small capped samples are sent to the
-                    model. Your datasets are not uploaded wholesale.
-                  </span>
-                </li>
-                <li>
-                  <CheckIcon size={16} />
-                  <span>Conversations are not stored on our servers.</span>
-                </li>
-              </ul>
-            </div>
-            <Plate
-              fig="05"
-              caption="ASSISTANT / A QUESTION AND THE MAP THAT ANSWERED IT"
-              src="/shots/workbench-assistant.jpg"
-              alt="The Geo Hound assistant mid-conversation, summarising the layers it has loaded and their feature counts, beside a map of styled layers over satellite imagery with a legend."
-            />
-          </div>
         </div>
       </section>
 
-      {/* 4. Assistant spotlight */}
-      <section className={`gh-section ${styles.spotlight}`}>
-        <div className="gh-wrap">
-          <div className={styles.spotlightHead}>
-            <span className="gh-label gh-eyebrow">The assistant</span>
-            <h2>Do not like a colour? Tell it. Need a number? Ask it.</h2>
-          </div>
-
-          <div className={styles.spotlightGrid}>
-            {/* An illustration of the interface, not a transcript. It shows the
-                credit model honestly: the question costs one credit, the tool
-                steps it takes are free. */}
-            <div className={styles.chat}>
-              <div className={styles.chatHead}>
-                <span className="gh-label">Assistant</span>
-                <span className={styles.pill}>7 questions left</span>
-              </div>
-              <div className={styles.chatBody}>
-                <div className={`${styles.turn} ${styles.turnUser}`}>
-                  <span className="gh-label">You</span>
-                  <p className={`${styles.bubble} ${styles.bubbleUser}`}>
-                    Buffer the wells by 500 metres and tell me how many parcels fall inside.
-                  </p>
-                </div>
-
-                <div className={styles.turn}>
-                  <span className="gh-label">Geo Hound</span>
-                  <ul className={styles.steps}>
-                    <li className={styles.step}>buffer / wells / 500 m</li>
-                    <li className={styles.step}>select_by_location / parcels</li>
-                    <li className={styles.step}>get_statistics / count</li>
-                  </ul>
-                  <p className={styles.stepNote}>
-                    Tool steps are free. The question cost 1 credit.
-                  </p>
-                  <p className={`${styles.bubble} ${styles.bubbleAssistant}`}>
-                    134 parcels fall inside the 500 m buffer. I have added the buffer as a new
-                    layer and selected the parcels on the map so you can export them.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="gh-muted" style={{ marginBottom: 18 }}>
-                Some of what people type. Each one is a real command the assistant can carry
-                out on the data already in front of you.
-              </p>
-              <div className={styles.prompts}>
-                {ASSISTANT_PROMPTS.map((p) => (
-                  <div key={p.prompt} className={styles.promptRow}>
-                    <span className="gh-label">{p.category}</span>
-                    <p className={styles.promptText}>{p.prompt}</p>
-                  </div>
-                ))}
-              </div>
-              <p style={{ marginTop: 22 }}>
-                <Link href="/docs/assistant" className="gh-btn">
-                  Read the prompt cookbook
-                  <ArrowRightIcon size={15} />
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Use-case vignettes */}
+      {/* 4. Use-case vignettes */}
       <section className="gh-section">
         <div className="gh-wrap">
           <span className="gh-label gh-eyebrow">Who uses it</span>
-          <h2 className="gh-measure">Two audiences, the same public map data.</h2>
+          <h2 className="gh-measure">Different jobs, the same public map data.</h2>
           <div className={styles.caseGrid}>
             {USE_CASES.map((c) => {
               const CaseIcon = CASE_ICONS[c.icon];
@@ -387,7 +257,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Service-type wall */}
+      {/* 5. Service-type wall */}
       <section className={`gh-section ${styles.wall}`}>
         <div className="gh-wrap">
           <span className="gh-label gh-eyebrow">What it catches</span>
@@ -415,42 +285,32 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. Pricing teaser */}
+      {/* 6. Free */}
       <section className="gh-section">
         <div className={`gh-wrap ${styles.teaser}`}>
           <div>
-            <span className="gh-label gh-eyebrow">Pricing</span>
-            <h2>Free to install. Pay once, if you ever need to.</h2>
+            <span className="gh-label gh-eyebrow">Price</span>
+            <h2>Free. No account, nothing to buy.</h2>
             <ul className={styles.teaserPoints}>
               <li>
                 <CheckIcon size={16} />
-                <span>The detector and workbench are free forever.</span>
+                <span>The detector and the workbench are free to use, with no time limit.</span>
               </li>
               <li>
                 <CheckIcon size={16} />
-                <span>
-                  The assistant gives everyone up to {FREE_QUESTIONS_PER_MONTH} free questions a
-                  month.
-                </span>
+                <span>No sign-up and no login. Your catalog stays in your browser.</span>
               </li>
               <li>
                 <CheckIcon size={16} />
-                <span>
-                  After that, credit packs from {formatPrice(CREDIT_PACKS[0].price)} for{' '}
-                  {CREDIT_PACKS[0].questions} questions. Buy once. They never expire. No
-                  subscription.
-                </span>
+                <span>No ads, no tracking, no analytics in the extension.</span>
               </li>
             </ul>
           </div>
-          <Link href="/pricing" className="gh-btn gh-btn--lg gh-btn--primary">
-            See pricing
-            <ArrowRightIcon size={15} />
-          </Link>
+          <InstallCta />
         </div>
       </section>
 
-      {/* 8. MapScaping strip */}
+      {/* 7. MapScaping strip */}
       <section className={`gh-section ${styles.strip}`}>
         <div className="gh-wrap">
           <div className={styles.stripInner}>

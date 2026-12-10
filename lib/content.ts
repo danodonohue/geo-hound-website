@@ -1,6 +1,6 @@
 /**
- * Site copy that is expected to change: the service-type wall, the assistant
- * prompt examples, the use-case vignettes, and the layer summaries.
+ * Site copy that is expected to change: the service-type wall and the use-case
+ * vignettes.
  *
  * Kept as data so wording can be edited without touching a component, and so
  * every service type on the landing wall is guaranteed to exist in indexable
@@ -79,43 +79,6 @@ export const SERVICE_GROUPS = [
 export const SERVICE_TYPE_COUNT = SERVICE_GROUPS.reduce((n, g) => n + g.items.length, 0);
 
 /* --------------------------------------------------------------------------
-   Assistant prompt examples
-   Drawn from the brief. Used on the landing spotlight and, at greater length,
-   in the /docs/assistant cookbook.
-   -------------------------------------------------------------------------- */
-
-export const ASSISTANT_PROMPTS = [
-  {
-    category: 'Styling',
-    prompt: 'Make the flood zones orange and label them by name.',
-  },
-  {
-    category: 'Analysis',
-    prompt: 'Buffer the wells by 500 metres and tell me how many parcels fall inside.',
-  },
-  {
-    category: 'Statistics',
-    prompt: 'Which suburb has the most building consents?',
-  },
-  {
-    category: 'Joins',
-    prompt: 'Join the soil types onto my imported paddock boundaries.',
-  },
-  {
-    category: 'Distance',
-    prompt: 'How far is each school from the nearest fire station?',
-  },
-  {
-    category: 'Export',
-    prompt: 'Select everything inside this polygon and export it as a shapefile.',
-  },
-  {
-    category: 'Navigation',
-    prompt: 'Add a satellite basemap and zoom to my selection.',
-  },
-] as const;
-
-/* --------------------------------------------------------------------------
    Use-case vignettes
    -------------------------------------------------------------------------- */
 
@@ -124,11 +87,6 @@ export const USE_CASES = [
     audience: 'For GIS pros',
     icon: 'compass',
     body: 'A council GIS officer finds the parcels FeatureServer behind a public viewer and has it open in QGIS in one click.',
-  },
-  {
-    audience: 'For journalists',
-    icon: 'newspaper',
-    body: 'A reporter asks which district has the most consented wells on a regional council map, and gets a number and a shaded map back.',
   },
   {
     audience: 'For consultants',

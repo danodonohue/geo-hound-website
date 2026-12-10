@@ -8,15 +8,14 @@ import { GUIDES } from '@/lib/guides';
  * sitemap drifts; this one cannot.
  *
  * Priorities reflect what we want ranked, not wishful thinking: the landing
- * page and pricing carry the commercial intent, the guides carry the long tail,
+ * page and how-it-works carry the product intent, the guides carry the long tail,
  * and the legal pages exist to be found by people who go looking for them.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date('2026-07-17');
+  const now = new Date('2026-12-11');
 
   const core: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/how-it-works`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
@@ -26,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const docs: MetadataRoute.Sitemap = [
     '/docs/detector',
     '/docs/workbench',
-    '/docs/assistant',
     '/docs/faq',
   ].map((path) => ({
     url: `${SITE_URL}${path}`,

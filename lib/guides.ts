@@ -184,36 +184,22 @@ export const GUIDES: readonly Guide[] = [
     cluster: 'analysis',
     targetQuery: 'GIS analysis without QGIS',
     secondaryQueries: ['browser GIS', 'online GIS analysis', 'GIS in the browser', 'free GIS no install'],
-    related: ['ai-gis-assistant-talk-to-your-map', 'how-to-buffer-and-count', 'download-geojson-from-web-map'],
+    related: ['how-to-buffer-and-count', 'download-geojson-from-web-map'],
     docsLinks: ['/docs/workbench'],
-    updated: '2026-07-17',
-  },
-  {
-    slug: 'ai-gis-assistant-talk-to-your-map',
-    title: 'Talking to a map: what an AI GIS assistant can actually do',
-    description:
-      'What it means to ask a map a question in plain English, which GIS operations an AI assistant can carry out for you, and what it cannot do.',
-    summary:
-      'Ask a question in plain English, get a map and a number back. What that really means in practice.',
-    cluster: 'analysis',
-    targetQuery: 'AI GIS assistant',
-    secondaryQueries: ['talk to your map', 'chat with map data', 'AI for GIS analysis', 'natural language GIS'],
-    related: ['browser-gis-analysis-without-qgis', 'how-to-buffer-and-count'],
-    docsLinks: ['/docs/assistant'],
     updated: '2026-07-17',
   },
   {
     slug: 'how-to-buffer-and-count',
     title: 'How to buffer features and count what falls inside',
     description:
-      'The most common GIS question there is: draw a buffer around some features and count what falls within it. Three ways to do it, in QGIS and in the browser.',
+      'The most common GIS question there is: draw a buffer around some features and count what falls within it. Two ways to do it: in QGIS and in the browser.',
     summary:
-      'The single most common GIS task, done three ways depending on what you have installed.',
+      'The single most common GIS task, done in QGIS or in a browser tab.',
     cluster: 'analysis',
     targetQuery: 'buffer and count points inside',
     secondaryQueries: ['how many features within distance', 'buffer analysis qgis', 'count points in polygon'],
-    related: ['browser-gis-analysis-without-qgis', 'ai-gis-assistant-talk-to-your-map'],
-    docsLinks: ['/docs/workbench', '/docs/assistant'],
+    related: ['browser-gis-analysis-without-qgis', 'download-geojson-from-web-map'],
+    docsLinks: ['/docs/workbench'],
     updated: '2026-07-17',
   },
   {

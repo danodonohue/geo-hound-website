@@ -11,23 +11,11 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Support',
   description:
-    'Get help with Geo Hound: restore your credits on a new machine, fix a service that will not load, or contact us. We reply within two business days.',
+    'Get help with Geo Hound: fix a service that will not load, find out why nothing is detected, or contact us. We reply within two business days.',
   alternates: { canonical: '/support' },
 };
 
 const COMMON = [
-  {
-    q: 'I bought credits and they have not appeared',
-    body: (
-      <>
-        Your credits are held against an identifier your browser generated, and anchored to
-        your purchase email. If the purchase could not be matched to your install, the
-        credits are waiting under that email. Follow the restore steps below and they will
-        come across. Your balance also only refreshes after your next question, so ask
-        something and check the pill.
-      </>
-    ),
-  },
   {
     q: 'A service will not load in the workbench',
     body: (
@@ -77,35 +65,6 @@ export default function SupportPage() {
           system and no bot.
         </p>
 
-        <section className={`gh-card ${styles.restore}`}>
-          <span className="gh-label">Most common request</span>
-          <h2 className={styles.restoreTitle}>Moving your credits to a new machine</h2>
-          <p className={styles.restoreBody}>
-            Credits live against an identifier your browser generated, so a new computer, a
-            new browser profile, or a fresh install starts with an empty balance. Your purchase
-            email moves them across. You do not need us for this.
-          </p>
-          <ol className={styles.steps}>
-            <li>Open the workbench and go to the Assistant tab.</li>
-            <li>
-              Click <strong>Buy credits</strong>, then <strong>Restore purchases</strong>.
-            </li>
-            <li>
-              Enter the email you used at checkout and click <strong>Send code</strong>.
-            </li>
-            <li>Check your inbox for a six-digit code. It expires in ten minutes.</li>
-            <li>
-              Enter the code and click <strong>Restore</strong>. Your balance appears.
-            </li>
-          </ol>
-          <p className={styles.restoreNote}>
-            Five attempts per code, and up to three codes an hour. The confirmation message is
-            the same whether or not that email has purchases, which stops strangers checking
-            who has bought. Restoring moves your balance rather than copying it. If you have
-            lost access to the purchase email, email us.
-          </p>
-        </section>
-
         <section className={styles.section}>
           <h2>Before you email</h2>
           <div className={styles.list}>
@@ -118,9 +77,8 @@ export default function SupportPage() {
           </div>
           <p className={styles.more}>
             More in the <Link href="/docs/faq">FAQ</Link>, the{' '}
-            <Link href="/docs/detector">detector docs</Link>, the{' '}
-            <Link href="/docs/workbench">workbench docs</Link>, and the{' '}
-            <Link href="/docs/assistant">assistant docs</Link>.
+            <Link href="/docs/detector">detector docs</Link>, and the{' '}
+            <Link href="/docs/workbench">workbench docs</Link>.
           </p>
         </section>
 
@@ -152,18 +110,17 @@ export default function SupportPage() {
           <h2>Privacy and your data</h2>
           <p className={styles.a}>
             What Geo Hound collects and sends is set out in the{' '}
-            <Link href="/privacy">privacy policy</Link>. To delete data held against your
-            purchase, email us and we will remove it by hand. Everything else lives on your
-            own machine: <strong>Clear All</strong> in the popup, <strong>New session</strong>{' '}
-            in the workbench, or uninstalling removes it.
+            <Link href="/privacy">privacy policy</Link>. Your catalog and sessions live on your
+            own machine: <strong>Clear All</strong> in the popup, <strong>Start fresh</strong>{' '}
+            in the workbench, or uninstalling removes them.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2>Custom work</h2>
           <p className={styles.a}>
-            Want a chat interface on your own web map, or a custom GIS tool built? That is a
-            different conversation: see <Link href="/services">custom work</Link>.
+            Want a custom GIS tool or web map built? That is a different conversation: see{' '}
+            <Link href="/services">custom work</Link>.
           </p>
         </section>
       </div>

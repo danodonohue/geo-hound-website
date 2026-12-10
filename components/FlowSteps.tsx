@@ -14,7 +14,7 @@ export type FlowStep = {
 };
 
 type Props = {
-  /** Mono micro-label above the flow, e.g. "Buying credits". */
+  /** Mono micro-label above the flow, e.g. "Adding a layer". */
   label: string;
   steps: FlowStep[];
 };

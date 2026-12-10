@@ -6,7 +6,6 @@ const DOCS_NAV = [
   { href: '/how-it-works', label: 'Overview' },
   { href: '/docs/detector', label: 'Detector' },
   { href: '/docs/workbench', label: 'Workbench' },
-  { href: '/docs/assistant', label: 'Assistant' },
   { href: '/docs/faq', label: 'FAQ' },
 ] as const;
 

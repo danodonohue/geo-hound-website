@@ -1,23 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContactForm } from '@/components/ContactForm';
-import { ChatIcon, CheckIcon, CrosshairIcon, MapIcon, StackIcon } from '@/components/icons';
-import { ASSISTANT_TOOL_COUNT, SITE_URL } from '@/lib/constants';
+import { CheckIcon, CrosshairIcon, MapIcon, StackIcon } from '@/components/icons';
+import { SITE_URL } from '@/lib/constants';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Custom work: talk-to-your-map for your own portal',
+  title: 'Custom GIS work from the team behind Geo Hound',
   description:
-    'The team behind Geo Hound takes custom work: chat interfaces for your own web maps, custom GIS tools, data pipelines, and open-data consulting.',
+    'The team behind Geo Hound takes custom work: GIS tools and web maps, data pipelines, and making your public map data usable.',
   alternates: { canonical: '/services' },
 };
 
 const OFFERS = [
-  {
-    icon: ChatIcon,
-    title: 'Talk-to-your-map, on your portal',
-    body: `A chat interface against your own web map, for your own users. The same idea as the Geo Hound assistant and the same ${ASSISTANT_TOOL_COUNT}-tool approach, pointed at your data, in your branding, on your domain. Your users ask a question in plain English instead of learning your layer tree.`,
-  },
   {
     icon: StackIcon,
     title: 'Custom GIS tools and web maps',
@@ -62,7 +57,7 @@ function StructuredData() {
     url: `${SITE_URL}/services`,
     provider: { '@type': 'Organization', name: 'MapScaping', url: 'https://mapscaping.com' },
     description:
-      'Custom chat interfaces for web maps, GIS tools, data pipelines, and consulting on publishing usable map services.',
+      'Custom GIS tools and web maps, data pipelines, and consulting on publishing usable map services.',
   };
   return (
     <script
@@ -82,9 +77,9 @@ export default function ServicesPage() {
           <span className="gh-label gh-eyebrow">Custom work</span>
           <h1>Want this on your web map?</h1>
           <p className={styles.lede}>
-            Geo Hound puts a GIS workbench and an AI assistant on top of anybody&rsquo;s public
-            map data. We can do the same for yours: on your portal, with your data, for your
-            users, in your branding.
+            Geo Hound puts a GIS workbench on top of anybody&rsquo;s public map data. We can
+            build tools like it for yours: on your portal, with your data, for your users, in
+            your branding.
           </p>
           <p className={styles.ledeSmall}>
             Same team, same code, pointed at your problem.
@@ -124,17 +119,17 @@ export default function ServicesPage() {
               <h2>We have already built the hard version.</h2>
               <p className={styles.whyBody}>
                 Geo Hound is not a demo. It is a published browser extension that detects
-                dozens of service types across the web, runs real analysis in a browser, and
-                drives it all from natural language. The awkward parts, the ones that eat a
-                project, are already solved and in production.
+                dozens of service types across the web and runs real analysis in a browser.
+                The awkward parts, the ones that eat a project, are already solved and in
+                production.
               </p>
             </div>
             <ul className={styles.whyList}>
               <li>
                 <CheckIcon size={16} />
                 <span>
-                  A working AI-to-GIS tool layer, {ASSISTANT_TOOL_COUNT} tools deep, that runs
-                  analysis rather than describing it.
+                  A browser GIS workbench with real analysis: buffers, joins, selections,
+                  symbology and exports, on live services.
                 </span>
               </li>
               <li>
@@ -192,7 +187,7 @@ export default function ServicesPage() {
             </p>
             <p className={styles.enquireNote}>
               We reply within two business days. If you would rather see the product first,
-              it is <Link href="/pricing">free to install</Link>.
+              it is <Link href="/how-it-works">free to install</Link>.
             </p>
           </div>
           <ContactForm />

@@ -15,9 +15,6 @@ const COLUMNS = [
       { href: '/how-it-works', label: 'How it works' },
       { href: '/docs/detector', label: 'Detector' },
       { href: '/docs/workbench', label: 'Workbench' },
-      { href: '/docs/assistant', label: 'Assistant' },
-      { href: '/pricing', label: 'Pricing' },
-      { href: '/billing', label: 'Billing and teams' },
     ],
   },
   {

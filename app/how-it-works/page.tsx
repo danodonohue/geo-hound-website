@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InstallCta } from '@/components/InstallCta';
 import { Plate } from '@/components/Plate';
-import { ArrowRightIcon, ChatIcon, CrosshairIcon, StackIcon } from '@/components/icons';
-import { ASSISTANT_TOOL_COUNT, FREE_QUESTIONS_PER_MONTH, SITE_URL } from '@/lib/constants';
+import { ArrowRightIcon, CrosshairIcon, StackIcon } from '@/components/icons';
+import { SITE_URL } from '@/lib/constants';
 import { SERVICE_TYPE_COUNT } from '@/lib/content';
 import { GUIDES } from '@/lib/guides';
 import styles from './page.module.css';
@@ -34,7 +34,7 @@ const STEPS = [
   {
     n: '04',
     title: 'Do the work',
-    body: 'Filter the attribute table, select across layers, buffer, join, measure distances, symbolize, annotate, export. Or open the assistant tab and just ask.',
+    body: 'Filter the attribute table, select across layers, buffer, join, measure distances, symbolize, annotate, export.',
   },
 ] as const;
 
@@ -76,12 +76,6 @@ const LAYERS = [
     label: 'Workbench',
     href: '/docs/workbench',
     body: 'Adding layers, importing files, the attribute table and filter builder, selection, the analysis tools, symbology, annotations, exports, and sessions.',
-  },
-  {
-    icon: ChatIcon,
-    label: 'Assistant',
-    href: '/docs/assistant',
-    body: `A prompt cookbook, what the ${ASSISTANT_TOOL_COUNT} tools do, exactly what data leaves your browser, how credits work, and how to restore a balance on a new machine.`,
   },
 ] as const;
 
@@ -189,17 +183,13 @@ export default function HowItWorksPage() {
         <div className="gh-wrap">
           <div className={`${styles.cta} gh-ticks`}>
             <div>
-              <h2 style={{ fontSize: '1.25rem' }}>Free to install.</h2>
+              <h2 style={{ fontSize: '1.25rem' }}>Free.</h2>
               <p className={styles.ctaBody}>
-                The detector and the workbench are free, with no account. The assistant gives
-                you up to {FREE_QUESTIONS_PER_MONTH} free questions a month.
+                The detector and the workbench are free, with no account and nothing to buy.
               </p>
             </div>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <InstallCta />
-              <Link href="/pricing" className="gh-btn gh-btn--lg">
-                See pricing
-              </Link>
             </div>
           </div>
         </div>

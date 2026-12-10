@@ -2,13 +2,12 @@ import Link from 'next/link';
 import { InstallCta } from '@/components/InstallCta';
 import { ArrowRightIcon } from '@/components/icons';
 import { getGuide } from '@/lib/guides';
-import { FREE_QUESTIONS_PER_MONTH, SITE_URL } from '@/lib/constants';
+import { SITE_URL } from '@/lib/constants';
 import styles from './GuideFooter.module.css';
 
 const DOC_LABELS: Record<string, string> = {
   '/docs/detector': 'Detector documentation',
   '/docs/workbench': 'Workbench documentation',
-  '/docs/assistant': 'Assistant documentation',
   '/docs/faq': 'Frequently asked questions',
 };
 
@@ -55,14 +54,13 @@ export function GuideFooter({ slug }: { slug: string }) {
         <p className={styles.ctaTitle}>Stop digging for service URLs.</p>
         <p className={styles.ctaBody}>
           Geo Hound watches the network while you browse and catches the map services on
-          every page, with their metadata, ready for QGIS or ArcGIS Pro. It is free to
-          install, and the workbench that maps and analyses what it finds is free too. The
-          assistant gives you up to {FREE_QUESTIONS_PER_MONTH} free questions a month.
+          every page, with their metadata, ready for QGIS or ArcGIS Pro. It is free, and so
+          is the workbench that maps and analyses what it finds. No account needed.
         </p>
         <div className={styles.ctaActions}>
           <InstallCta />
-          <Link href="/pricing" className="gh-btn gh-btn--lg">
-            See pricing
+          <Link href="/how-it-works" className="gh-btn gh-btn--lg">
+            See how it works
           </Link>
         </div>
       </aside>

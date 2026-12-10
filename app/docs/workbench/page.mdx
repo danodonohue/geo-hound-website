@@ -33,8 +33,8 @@ shortcut.
 
 Three things to know about the furniture:
 
-- **The rail**, on the left, has three tabs: **Tools**, **Layers**, and **Assistant**.
-  The Assistant tab is the one open when the workbench loads.
+- **The rail**, on the left, has two tabs: **Tools** and **Layers**. The Tools tab is
+  the one open when the workbench loads.
 - **The map** fills the middle, with a basemap picker top-right and a legend
   bottom-right.
 - **The dock** slides up from the bottom to show attribute tables. It is hidden until
@@ -159,8 +159,8 @@ reference can be your current selection.
 
 ## The analysis tools
 
-Six tools in the **Analyse** group. Each writes its result to a new layer, which you can
-then feed into the next tool.
+Thirteen tools in the **Analyse** group. Each writes its result to a new layer, which you
+can then feed into the next tool.
 
 | Tool | What it does | Result |
 | --- | --- | --- |
@@ -170,13 +170,20 @@ then feed into the next tool.
 | **Join** | Counts features from one layer into another, optionally summing or averaging a numeric field | Named after both layers |
 | **Nearest** | Distance from each feature to the nearest feature in another layer | Named after both layers |
 | **Split** | Splits multipart features into their parts | `Split: <label>` |
+| **Clip** | Keeps the parts of a layer inside the polygons of another layer | a new layer |
+| **Erase** | Removes the parts of a layer inside the polygons of another layer | a new layer |
+| **Dissolve** | Merges touching or overlapping polygons, optionally per value of a field | a new layer |
+| **Intersect** | Keeps where two layers meet, with the attributes of both | a new layer |
+| **Union** | Overlays two polygon layers into one, splitting where they overlap | a new layer |
+| **Calculate field** | Adds a field computed from an expression to a copy of a layer | a copy of the layer |
+| **Add geometry fields** | Adds area, length or lon/lat fields to a copy of a layer | a copy of the layer |
 
-Two things people expect and do not find:
+One thing people expect and do not find: **Buffer works on the selection, not on a
+layer.** Select first, then buffer. There is no layer dropdown in that panel.
 
-- **Buffer works on the selection, not on a layer.** Select first, then buffer. There is
-  no layer dropdown in that panel.
-- **Overlay (clip and erase) and the field calculator have no buttons.** They exist, but
-  only the [assistant](/docs/assistant) can run them. Ask it in words instead.
+**Calculate field** takes an expression made of field names, numbers, `'text'`,
+`+ - * / %`, `round(x, digits)`, `floor`, `ceil`, `abs`, `min`, `max`, `concat`,
+`upper`, `lower`, and `$area` (m2), `$length` (m), `$x` and `$y`.
 
 **Join** adds a `join_count` column, plus `join_sum_<field>` and `join_mean_<field>`
 when you pick a field. **Nearest** adds `nearest_dist_m` in metres, and can copy a
@@ -235,12 +242,14 @@ Four basemaps: **OpenStreetMap** (the default), **Imagery (Esri)**,
 Your session saves itself about a second and a half after any change, into local storage
 on your own machine, and restores silently next time you open the workbench. It saves
 your layers and their features as loaded, their styling, your annotations, the basemap,
-and the map view. It does not save your selection, your measurements, or your chat
-conversation.
+and the map view. It does not save your selection or your measurements.
 
 Restored service layers get a **Re-fetch** button, because their features are a snapshot
 from last time rather than fresh from the service.
 
-**New session** clears the lot: layers, annotations, saved session, and the chat.
+The **Start fresh** button in the top bar offers two levels. **Clear the map** removes
+all layers, annotations and measurements; detected services stay in your catalog.
+**Fresh start** does that and also forgets the services detected while browsing, so only
+your saved folders remain.
 
 <GuideFooter slug="browser-gis-analysis-without-qgis" />

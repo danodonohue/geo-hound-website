@@ -29,7 +29,6 @@ const SECTIONS: Record<string, { label: string; hub: string }> = {
 const DOC_LEAF: Record<string, string> = {
   detector: 'Detector',
   workbench: 'Workbench',
-  assistant: 'Assistant',
   faq: 'FAQ',
 };
 

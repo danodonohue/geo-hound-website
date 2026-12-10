@@ -137,8 +137,8 @@ export function formatPrice(dollars: number): string {
    Bump when the substantive content of the page changes.
    -------------------------------------------------------------------------- */
 
-export const PRIVACY_LAST_UPDATED = '2026-07-17';
-export const TERMS_LAST_UPDATED = '2026-07-17';
+export const PRIVACY_LAST_UPDATED = '2026-12-11';
+export const TERMS_LAST_UPDATED = '2026-12-11';
 
 /** Support response expectation stated on /support. */
 export const SUPPORT_RESPONSE_DAYS = 2;

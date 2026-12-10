@@ -3,7 +3,7 @@ import styles from './LegalHeader.module.css';
 
 const CONFIG = {
   privacy: { label: 'Legal', title: 'Privacy policy', updated: PRIVACY_LAST_UPDATED },
-  terms: { label: 'Legal', title: 'Terms of service and sale', updated: TERMS_LAST_UPDATED },
+  terms: { label: 'Legal', title: 'Terms of service', updated: TERMS_LAST_UPDATED },
 } as const;
 
 /**

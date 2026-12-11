@@ -60,7 +60,7 @@ export const PODCAST_URL = 'https://mapscaping.com/podcast';
    -------------------------------------------------------------------------- */
 
 /** Extension version from manifest.json. */
-export const EXTENSION_VERSION = '1.9';
+export const EXTENSION_VERSION = '2.5';
 
 /* --------------------------------------------------------------------------
    Legal page dates
